@@ -1,0 +1,193 @@
+{
+  "manifest_canonical_sha256": "e4770d5ef23fcdcf73cf0f8c6a99010dc1cd5730ed7369bb3421614a1542cf2a",
+  "pdf_sha256": {
+    "annual_report_en.pdf": "51b88a88fc11ada38cfc5b6c1db809a6be1fa819af3843b7f0f887b4e7d9f3be",
+    "operations_ar.pdf": "08266e5399b6f76e327b24de159fe0f5d5d9e0d3715a615e2bb29cee4a0ced18",
+    "scanned_ar.pdf": "bdcc6ba7a363e4e3faf4bb5afcc1d7dc6322a9a53ee28f859f667fb9cf7343a6",
+    "scanned_statistics_en.pdf": "15d11dcaaba1a419854388362f4d33d284ef038b0567b930eedaebeb2d1c9510",
+    "staff_finance.pdf": "1bd3309abe784192b512a5ca9fe545076d93a162e6f73de972e6091f6cecc7ec"
+  },
+  "index": {
+    "chunks": [
+      {
+        "document": "annual_report_en.pdf",
+        "title": "Annual report 2025 | التقرير السنوي",
+        "page": 1,
+        "text": "Annual report 2025 The fictional organization reported 12,500 registered customers in 2025. The report was prepared using a provisional year-end snapshot. The final database is maintained separately and may contain later revisions. Fictional demonstration data | Not a real company report",
+        "access": "public",
+        "topics": [
+          "customers",
+          "revenue"
+        ],
+        "method": "native",
+        "kind": "text",
+        "confidence": null,
+        "cells": null,
+        "id": "aa30f902be21861558bed983"
+      },
+      {
+        "document": "annual_report_en.pdf",
+        "title": "Annual report 2025 | التقرير السنوي",
+        "page": 2,
+        "text": "Financial highlights Reported annual revenue is denominated in Egyptian pounds (EGP). Metric 2024 2025 Registered customers 10000 12500 Revenue (EGP) 5000000 6300000 Fictional demonstration data | Not a real company report",
+        "access": "public",
+        "topics": [
+          "customers",
+          "revenue"
+        ],
+        "method": "native",
+        "kind": "text",
+        "confidence": null,
+        "cells": null,
+        "id": "9552dda58b54786ac9d7eded"
+      },
+      {
+        "document": "annual_report_en.pdf",
+        "title": "Annual report 2025 | التقرير السنوي",
+        "page": 2,
+        "text": "Metric: Registered customers | 2024: 10000 | 2025: 12500",
+        "access": "public",
+        "topics": [
+          "customers",
+          "revenue"
+        ],
+        "method": "native",
+        "kind": "table",
+        "confidence": null,
+        "cells": {
+          "Metric": "Registered customers",
+          "2024": "10000",
+          "2025": "12500"
+        },
+        "id": "b1366c011fdd459e93d01825"
+      },
+      {
+        "document": "annual_report_en.pdf",
+        "title": "Annual report 2025 | التقرير السنوي",
+        "page": 2,
+        "text": "Metric: Revenue (EGP) | 2024: 5000000 | 2025: 6300000",
+        "access": "public",
+        "topics": [
+          "customers",
+          "revenue"
+        ],
+        "method": "native",
+        "kind": "table",
+        "confidence": null,
+        "cells": {
+          "Metric": "Revenue (EGP)",
+          "2024": "5000000",
+          "2025": "6300000"
+        },
+        "id": "55864a61cf3bfed596a732d4"
+      },
+      {
+        "document": "operations_ar.pdf",
+        "title": "تقرير العمليات | Operations report",
+        "page": 1,
+        "text": "تقرير العمليات لعام 2025 بلغ عدد معاملات الخدمات في عام 2025 نحو 27500 معاملة. بلغت نسبة جاهزية الخدمة 99.6 بالمئة في عام 2025 . Fictional demonstration data | Not a real company report",
+        "access": "public",
+        "topics": [
+          "usage",
+          "uptime"
+        ],
+        "method": "native",
+        "kind": "text",
+        "confidence": null,
+        "cells": null,
+        "id": "558a0af74b5b9dad04f0262d"
+      },
+      {
+        "document": "scanned_statistics_en.pdf",
+        "title": "Scanned statistics | إحصاءات ممسوحة",
+        "page": 1,
+        "text": "Metric: Transactions | 2024: 21000 | 2025: 27500",
+        "access": "public",
+        "topics": [
+          "usage",
+          "uptime"
+        ],
+        "method": "ocr",
+        "kind": "table",
+        "confidence": 96.3,
+        "cells": {
+          "Metric": "Transactions",
+          "2024": "21000",
+          "2025": "27500"
+        },
+        "id": "030b658ecac13a5ce99c5658"
+      },
+      {
+        "document": "scanned_statistics_en.pdf",
+        "title": "Scanned statistics | إحصاءات ممسوحة",
+        "page": 1,
+        "text": "Metric: Uptime (%) | 2024: 99.1 | 2025: 99.6",
+        "access": "public",
+        "topics": [
+          "usage",
+          "uptime"
+        ],
+        "method": "ocr",
+        "kind": "table",
+        "confidence": 92.4,
+        "cells": {
+          "Metric": "Uptime (%)",
+          "2024": "99.1",
+          "2025": "99.6"
+        },
+        "id": "b14515beb64edb6f801c74ba"
+      },
+      {
+        "document": "scanned_ar.pdf",
+        "title": "ملخص ممسوح | Scanned Arabic summary",
+        "page": 1,
+        "text": "ملخص إحصائى عدد العملاء المسجلين في عام 2024 هو 10000 عميل. هذا التقرير تجريبي وليس خاصا بأي شركة حقيقية. Fictional demonstration data | Not a real company report",
+        "access": "public",
+        "topics": [
+          "customers"
+        ],
+        "method": "ocr",
+        "kind": "text",
+        "confidence": 91.4,
+        "cells": null,
+        "id": "c4daac299ff0bccccbb196d4"
+      },
+      {
+        "document": "staff_finance.pdf",
+        "title": "Internal finance | مالية داخلية",
+        "page": 1,
+        "text": "Internal finance summary Restricted to authorized staff. The internal expense forecast for 2025 was 4,000,000 EGP. Metric 2024 2025 Expenses EGP 3300000 4000000 Fictional demonstration data | Not a real company report",
+        "access": "staff",
+        "topics": [
+          "expenses"
+        ],
+        "method": "native",
+        "kind": "text",
+        "confidence": null,
+        "cells": null,
+        "id": "7d0e704f1e5ac406091ace04"
+      },
+      {
+        "document": "staff_finance.pdf",
+        "title": "Internal finance | مالية داخلية",
+        "page": 1,
+        "text": "Metric: Expenses EGP | 2024: 3300000 | 2025: 4000000",
+        "access": "staff",
+        "topics": [
+          "expenses"
+        ],
+        "method": "native",
+        "kind": "table",
+        "confidence": null,
+        "cells": {
+          "Metric": "Expenses EGP",
+          "2024": "3300000",
+          "2025": "4000000"
+        },
+        "id": "bf8e6f24b3ab265a1293a503"
+      }
+    ],
+    "warnings": [],
+    "manifest_sha256": "af3201feb72cacacd6658e8c5a3bbd4a48ece40fadc15f3c93756f8666268e19"
+  }
+}
