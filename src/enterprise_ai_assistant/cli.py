@@ -21,6 +21,10 @@ def main():
         print("Project:",s.root,"\nMode:",s.mode,"\nDatabase:",s.db_backend)
         print("OCR languages:",sorted(available_languages(s)))
         print("Document index:",s.index.exists(),"\nSQLite demo:",s.database.exists())
+        if s.mode == "gemini":
+            print("Gemini Chat Model:", s.gemini_chat_model)
+            print("Gemini Embedding Model:", s.gemini_embed_model)
+            print("Gemini API Key Configured:", bool(s.gemini_api_key.strip()))
         if s.mode=="ollama":
             import httpx
             try:

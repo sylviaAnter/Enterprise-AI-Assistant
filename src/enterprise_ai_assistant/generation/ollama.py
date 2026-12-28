@@ -13,7 +13,7 @@ class Ollama:
         },timeout=150)
         r.raise_for_status()
         return json.loads(r.json()["message"]["content"])
-    def embed(self, texts):
+    def embed(self, texts, task=None):
         r=httpx.post(self.s.ollama_url.rstrip("/")+"/api/embed",json={
             "model":self.s.embed_model,"input":texts},timeout=180)
         r.raise_for_status()

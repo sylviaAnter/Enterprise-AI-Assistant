@@ -5,6 +5,8 @@ from collections import Counter
 from ..preprocessing.chunking import tokenize
 from ..sql.catalog import CATALOG
 from ..generation.ollama import Ollama
+from ..generation.provider import get_model
+from .relevance import filter_relevant
 
 STOP=set(tokenize("what was were is are the of in to from for and or how many much tell me please about compare with it report database data document total year ما ماذا كم كان كانت في من عن على مع هل هو هي هذا هذه عدد اجمالي إجمالي قارن التقرير البيانات قاعدة سنة عام"))
 def terms(text): return [t for t in tokenize(text) if t not in STOP and len(t)>1]
@@ -14,13 +16,13 @@ class Retriever:
         self.items=items
         self.s=s
         self.qdrant=None
-        if s.mode=="ollama" and items:
+        if s.mode in {"ollama", "gemini"} and items:
             from qdrant_client import QdrantClient, models
             # Local, memory-only Qdrant. Rebuilt at service startup.
             self.qdrant=QdrantClient(":memory:")
-            model=Ollama(s)
+            model=get_model(s)
             allvec=[]
-            for i in range(0,len(items),8): allvec.extend(model.embed([self.embed_text(x) for x in items[i:i+8]]))
+            for i in range(0,len(items),8): allvec.extend(model.embed([self.embed_text(x) for x in items[i:i+8]], task="RETRIEVAL_DOCUMENT"))
             self.qdrant.create_collection("documents",vectors_config=models.VectorParams(size=len(allvec[0]),distance=models.Distance.COSINE))
             self.qdrant.upsert("documents",points=[models.PointStruct(id=i,vector=v,payload={"access":items[i]["access"]}) for i,v in enumerate(allvec)])
     def embed_text(self,item):
@@ -46,7 +48,7 @@ class Retriever:
         if self.qdrant is not None:
             from qdrant_client import models
             filt=None if role=="staff" else models.Filter(must=[models.FieldCondition(key="access",match=models.MatchValue(value="public"))])
-            v=Ollama(self.s).embed([question])[0]
+            v=get_model(self.s).embed([question], task="RETRIEVAL_QUERY")[0]
             hits=self.qdrant.query_points("documents",query=v,query_filter=filt,limit=12,score_threshold=.42).points
             dense=[int(h.id) for h in hits if int(h.id) in allowed]
         fused={}
@@ -62,4 +64,8 @@ class Retriever:
             if metrics and not (set(metrics)&set(item["topics"])): continue
             results.append({**item,"source":f"D{len(results)+1}"})
             if len(results)==limit: break
+        # Dense similarity is not proof that qualitative evidence answers a question.
+        # Keep the existing metric/date filters; validate open questions separately.
+        if self.s.mode == "gemini" and not metrics and results:
+            results = filter_relevant(self.s, question, results)
         return results

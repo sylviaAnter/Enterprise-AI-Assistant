@@ -5,3 +5,16 @@
 .pytest_cache
 data/processed/*
 exports/*
+
+# Cloud build exclusions
+.git
+.env
+.env.*
+.venv
+**/__pycache__
+.pytest_cache
+data/processed
+exports/*
+enable_gemini.py
+improve_gemini_retrieval.py
+prepare_render.py

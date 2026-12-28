@@ -1,5 +1,5 @@
 """Environment configuration. Never commit a real .env file."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 import os
 
@@ -29,6 +29,9 @@ class Settings:
     public_password: str = "public-demo"
     staff_password: str = "staff-demo"
     sqlserver_connection: str = ""
+    gemini_api_key: str = field(default="", repr=False)
+    gemini_chat_model: str = "gemini-3.1-flash-lite"
+    gemini_embed_model: str = "gemini-embedding-001"
 
     @classmethod
     def load(cls):
@@ -38,10 +41,15 @@ class Settings:
             "chat_model":"CHAT_MODEL", "embed_model":"EMBED_MODEL",
             "tesseract_cmd":"TESSERACT_CMD", "tessdata_dir":"TESSDATA_DIR",
             "ocr_lang":"OCR_LANG", "public_password":"PUBLIC_PASSWORD",
-            "staff_password":"STAFF_PASSWORD", "sqlserver_connection":"SQLSERVER_CONNECTION"
+            "staff_password":"STAFF_PASSWORD", "sqlserver_connection":"SQLSERVER_CONNECTION",
+            "gemini_api_key":"GEMINI_API_KEY",
+            "gemini_chat_model":"GEMINI_CHAT_MODEL",
+            "gemini_embed_model":"GEMINI_EMBED_MODEL"
         }.items()})
-        if s.mode not in {"demo", "ollama"} or s.db_backend not in {"sqlite", "sqlserver"}:
+        if s.mode not in {"demo", "ollama", "gemini"} or s.db_backend not in {"sqlite", "sqlserver"}:
             raise ValueError("Invalid APP_MODE or DB_BACKEND")
+        if s.mode == "gemini" and not s.gemini_api_key.strip():
+            raise ValueError("GEMINI_API_KEY is required in Gemini mode")
         return s
 
     @property

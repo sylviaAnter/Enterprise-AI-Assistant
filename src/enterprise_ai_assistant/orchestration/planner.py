@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from ..sql.catalog import CATALOG
 from ..preprocessing.chunking import normalize
 from ..generation.ollama import Ollama
+from ..generation.provider import get_model
 
 
 @dataclass
@@ -248,7 +249,7 @@ def plan_query(s, question, previous=None):
     # Step 1: Deterministic query planning
     base = rule_plan(question, previous)
 
-    if s.mode != "ollama":
+    if s.mode not in {"ollama", "gemini"}:
 
         return base
 
@@ -285,7 +286,7 @@ def plan_query(s, question, previous=None):
     # Step 4: Use the LLM for ambiguous questions
     try:
 
-        obj = Ollama(s).chat_json(
+        obj = get_model(s).chat_json(
             (
                 "You are a query planner, not an answerer. "
                 "Return JSON with route, metrics, years, "

@@ -12,6 +12,7 @@ from decimal import Decimal, InvalidOperation
 from ..sql.catalog import CATALOG
 from ..preprocessing.chunking import normalize
 from ..generation.ollama import Ollama
+from ..generation.provider import get_model
 
 
 log = logging.getLogger(__name__)
@@ -555,7 +556,7 @@ def synthesize(s, plan, rows, docs, calc, errors):
         plan, rows, docs, calc, errors
     )
 
-    if s.mode != "ollama" or not (rows or docs):
+    if s.mode not in {"ollama", "gemini"} or not (rows or docs):
 
         return safe, "extractive"
 
@@ -670,7 +671,7 @@ def synthesize(s, plan, rows, docs, calc, errors):
             "return an empty claims list."
         )
 
-        obj = Ollama(s).chat_json(
+        obj = get_model(s).chat_json(
             system_prompt,
 
             json.dumps({

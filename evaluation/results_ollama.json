@@ -1,0 +1,122 @@
+{
+  "mode": "ollama",
+  "database": "sqlserver",
+  "passed": 12,
+  "evaluated": 12,
+  "skipped": 0,
+  "pass_rate": 1.0,
+  "median_latency_ms": 9157.0,
+  "cases": [
+    {
+      "id": "sql_en",
+      "status": "PASS",
+      "checks": {
+        "route": true,
+        "result_accuracy": true
+      },
+      "latency_ms": 5371
+    },
+    {
+      "id": "sql_ar",
+      "status": "PASS",
+      "checks": {
+        "route": true,
+        "result_accuracy": true
+      },
+      "latency_ms": 10545
+    },
+    {
+      "id": "multi_section",
+      "status": "PASS",
+      "checks": {
+        "route": true,
+        "result_accuracy": true
+      },
+      "latency_ms": 17022
+    },
+    {
+      "id": "combined",
+      "status": "PASS",
+      "checks": {
+        "route": true,
+        "result_accuracy": true,
+        "source_recall": true,
+        "comparison": true
+      },
+      "latency_ms": 90
+    },
+    {
+      "id": "native_ar",
+      "status": "PASS",
+      "checks": {
+        "route": true,
+        "source_recall": true
+      },
+      "latency_ms": 11623
+    },
+    {
+      "id": "cross_language",
+      "status": "PASS",
+      "checks": {
+        "route": true,
+        "source_recall": true
+      },
+      "latency_ms": 12608
+    },
+    {
+      "id": "ocr_table",
+      "status": "PASS",
+      "checks": {
+        "route": true,
+        "source_recall": true,
+        "table_cell": true
+      },
+      "latency_ms": 8987
+    },
+    {
+      "id": "acl_public_sql",
+      "status": "PASS",
+      "checks": {
+        "route": true,
+        "abstention": true
+      },
+      "latency_ms": 1
+    },
+    {
+      "id": "acl_public_doc",
+      "status": "PASS",
+      "checks": {
+        "route": true,
+        "abstention": true
+      },
+      "latency_ms": 133
+    },
+    {
+      "id": "acl_staff_sql",
+      "status": "PASS",
+      "checks": {
+        "route": true,
+        "result_accuracy": true
+      },
+      "latency_ms": 9327
+    },
+    {
+      "id": "missing",
+      "status": "PASS",
+      "checks": {
+        "route": true,
+        "abstention": true
+      },
+      "latency_ms": 33045
+    },
+    {
+      "id": "missing_year",
+      "status": "PASS",
+      "checks": {
+        "route": true,
+        "abstention": true
+      },
+      "latency_ms": 4
+    }
+  ]
+}
