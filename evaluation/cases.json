@@ -1,0 +1,14 @@
+[
+ {"id":"sql_en","question":"How many registered customers were in the database in 2025?","role":"public","route":"sql","rows":[["customers",2025,12800]]},
+ {"id":"sql_ar","question":"ما هي الإيرادات في عام 2025 من قاعدة البيانات؟","role":"public","route":"sql","rows":[["revenue",2025,6400000]]},
+ {"id":"multi_section","question":"Database customers, revenue and uptime in 2025?","role":"public","route":"sql","rows":[["customers",2025,12800],["revenue",2025,6400000],["uptime",2025,99.6]]},
+ {"id":"combined","question":"Compare 2025 customers in annual report and database.","role":"public","route":"both","rows":[["customers",2025,12800]],"docs":[["annual_report_en.pdf",2]],"difference":300},
+ {"id":"native_ar","question":"ما هي معاملات الخدمات المذكورة في تقرير العمليات؟","role":"public","route":"document","docs":[["operations_ar.pdf",1]]},
+ {"id":"cross_language","question":"ما عدد العملاء في التقرير السنوي لعام 2025؟","role":"public","route":"document","docs":[["annual_report_en.pdf",1]]},
+ {"id":"ocr_table","question":"What does the scanned statistics report say about transactions in 2025?","role":"public","route":"document","docs":[["scanned_statistics_en.pdf",1]],"cell":"27500","ocr":"eng"},
+ {"id":"acl_public_sql","question":"Expenses in the database in 2025?","role":"public","route":"sql","no_evidence":true},
+ {"id":"acl_public_doc","question":"What are the expenses in the internal finance report?","role":"public","route":"document","no_evidence":true},
+ {"id":"acl_staff_sql","question":"Expenses in the database in 2025?","role":"staff","route":"sql","rows":[["expenses",2025,4100000]]},
+ {"id":"missing","question":"Who is the CEO?","role":"public","route":"document","no_evidence":true},
+ {"id":"missing_year","question":"Database customers in 2030?","role":"public","route":"sql","no_evidence":true}
+]

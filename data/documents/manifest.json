@@ -1,0 +1,50 @@
+[
+  {
+    "file": "annual_report_en.pdf",
+    "title": "Annual report 2025 | التقرير السنوي",
+    "access": "public",
+    "topics": [
+      "customers",
+      "revenue"
+    ],
+    "ocr_language": "eng"
+  },
+  {
+    "file": "operations_ar.pdf",
+    "title": "تقرير العمليات | Operations report",
+    "access": "public",
+    "topics": [
+      "usage",
+      "uptime"
+    ],
+    "ocr_language": "ara"
+  },
+  {
+    "file": "scanned_statistics_en.pdf",
+    "title": "Scanned statistics | إحصاءات ممسوحة",
+    "access": "public",
+    "topics": [
+      "usage",
+      "uptime"
+    ],
+    "ocr_language": "eng"
+  },
+  {
+    "file": "scanned_ar.pdf",
+    "title": "ملخص ممسوح | Scanned Arabic summary",
+    "access": "public",
+    "topics": [
+      "customers"
+    ],
+    "ocr_language": "ara"
+  },
+  {
+    "file": "staff_finance.pdf",
+    "title": "Internal finance | مالية داخلية",
+    "access": "staff",
+    "topics": [
+      "expenses"
+    ],
+    "ocr_language": "eng"
+  }
+]
